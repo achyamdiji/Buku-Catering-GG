@@ -234,7 +234,7 @@
     table.gg-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 580px;
+      min-width: 560px;
     }
 
     table.gg-table th {
@@ -488,11 +488,11 @@
       <button type="button" class="gg-tab-btn active" data-tab="jadwal-hari-ini" onclick="switchTab('jadwal-hari-ini')">1. Jadwal Hari Ini</button>
       <button type="button" class="gg-tab-btn" data-tab="pesanan-harian" onclick="switchTab('pesanan-harian')">2. Pesanan Harian</button>
       <button type="button" class="gg-tab-btn" data-tab="pesanan-acara" onclick="switchTab('pesanan-acara')">3. Pesanan Acara</button>
-      <button type="button" class="gg-tab-btn" data-tab="menu-mingguan" onclick="switchTab('menu-mingguan')">4. Menu Mingguan</button>
+      <button type="button" class="gg-tab-btn" data-tab="menu-mingguan" onclick="switchTab('menu-mingguan')">4. Rancang Menu &amp; Arsip</button>
       <button type="button" class="gg-tab-btn" data-tab="kalkulator-hpp" onclick="switchTab('kalkulator-hpp')">5. Kalkulator HPP</button>
       <button type="button" class="gg-tab-btn" data-tab="nota-tagihan" onclick="switchTab('nota-tagihan')">6. Nota &amp; Tagihan</button>
-      <button type="button" class="gg-tab-btn" data-tab="keuangan" onclick="switchTab('keuangan')">7. Keuangan</button>
-      <button type="button" class="gg-tab-btn" data-tab="backup-ekspor" onclick="switchTab('backup-ekspor')">8. Backup &amp; Ekspor</button>
+      <button type="button" class="gg-tab-btn" data-tab="keuangan" onclick="switchTab('keuangan')">7. Akuntansi &amp; Arus Kas</button>
+      <button type="button" class="gg-tab-btn" data-tab="backup-ekspor" onclick="switchTab('backup-ekspor')">8. Master Data &amp; JSON</button>
     </div>
   </nav>
 
@@ -543,11 +543,11 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-bold text-[#123D30]">Menu Makan Siang Hari Ini (<span id="todayMenuDayLabel">-</span>)</h3>
-                <p class="text-[11px] text-[#4B5E57]" id="todayMenuWeekCaption">Tersinkron dengan Menu Mingguan.</p>
+                <p class="text-[11px] text-[#4B5E57]" id="todayMenuWeekCaption">Tersinkron dengan Rancang Menu Mingguan.</p>
               </div>
               <div class="flex gap-1.5">
                 <button type="button" onclick="switchTab('pesanan-harian')" class="gg-btn-gold text-xs py-1 px-2.5">+ Pesanan Harian</button>
-                <button type="button" onclick="switchTab('menu-mingguan')" class="gg-btn-soft text-xs py-1 px-2.5">Menu Mingguan</button>
+                <button type="button" onclick="switchTab('menu-mingguan')" class="gg-btn-soft text-xs py-1 px-2.5">Rancang Menu</button>
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2" id="todayMenuInputsGrid"></div>
@@ -588,13 +588,13 @@
       </div>
     </section>
 
-    <!-- TAB 2: PESANAN HARIAN (DEDICATED DAILY LUNCH ORDER VIEW) -->
+    <!-- TAB 2: PESANAN HARIAN -->
     <section id="tab-pesanan-harian" class="tab-section space-y-4">
       <div class="gg-card">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#ECE3D0]">
           <div>
             <h2 class="text-xl font-bold text-[#123D30]">Pesanan Harian — Langganan Makan Siang</h2>
-            <p class="text-xs text-[#4B5E57]">Kelola paket makan siang harian, jadwal hari/tanggal, menu/lauk dengan autocomplete, DP/pembayaran, dan kirim ke Jadwal Hari Ini atau Nota &amp; Tagihan.</p>
+            <p class="text-xs text-[#4B5E57]">Kelola paket makan siang harian, jadwal hari/tanggal, menu/lauk dari katalog, DP/pembayaran, dan kirim ke Jadwal Hari Ini atau Nota &amp; Tagihan.</p>
           </div>
           <div class="flex gap-2 flex-wrap">
             <button type="button" onclick="resetDailyOrderForm()" class="gg-btn-gold text-xs">+ Pesanan Makan Siang Baru</button>
@@ -686,7 +686,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
                 <h3 class="text-sm font-bold text-[#123D30]">Jadwal Menu / Lauk &amp; Porsi Makan Siang Per Hari</h3>
-                <p class="text-[11px] text-[#4B5E57]">Pilih dari katalog menu/lauk atau ketik nama item untuk autocomplete, atur jumlah porsi &amp; harga satuan.</p>
+                <p class="text-[11px] text-[#4B5E57]">Pilih dari katalog menu atau ketik nama item untuk autocomplete, atur jumlah porsi &amp; harga satuan.</p>
               </div>
               <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#F5EBD4] text-[#8A682E] border border-[#B69252]/40" id="dailyWeekSummaryTag">Pekan: 0 porsi | Rp 0</span>
             </div>
@@ -850,13 +850,13 @@
       </div>
     </section>
 
-    <!-- TAB 4: MENU MINGGUAN (MATRIX + ARSIP MENU) -->
+    <!-- TAB 4: RANCANG MENU MINGGUAN & ARSIP MENU -->
     <section id="tab-menu-mingguan" class="tab-section space-y-4">
       <div class="gg-card">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#ECE3D0]">
           <div>
-            <h2 class="text-xl font-bold text-[#123D30]">Menu Mingguan (Senin–Sabtu) &amp; Arsip Menu</h2>
-            <p class="text-xs text-[#4B5E57]">Editor jadwal menu mingguan per kategori serta Arsip Menu untuk telusuri &amp; pasang cepat ke hari.</p>
+            <h2 class="text-xl font-bold text-[#123D30]">Rancang Menu Mingguan (Senin–Sabtu) &amp; Arsip Menu</h2>
+            <p class="text-xs text-[#4B5E57]">Editor jadwal menu mingguan per kategori serta Arsip Menu dengan info HPP &amp; tombol langsung <strong>Edit HPP</strong>.</p>
           </div>
           <div class="flex gap-1.5 flex-wrap">
             <button type="button" onclick="moveMatrixWeek(-1)" class="gg-btn-soft text-xs py-1.5 px-2.5">&larr; Pekan Lalu</button>
@@ -890,8 +890,8 @@
         <div class="gg-panel">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
-              <h3 class="text-base font-bold text-[#123D30]">Arsip Menu (Telusuri &amp; Pasang ke Jadwal)</h3>
-              <p class="text-[11px] text-[#4B5E57]">Telusuri menu arsip berdasarkan nama atau kategori lalu pasang langsung ke hari pada menu mingguan.</p>
+              <h3 class="text-base font-bold text-[#123D30]">Arsip Menu (Telusuri, Pasang ke Jadwal &amp; Edit HPP)</h3>
+              <p class="text-[11px] text-[#4B5E57]">Menu yang sudah memiliki resep HPP menampilkan HPP per porsi dan tombol <strong>Edit HPP</strong> untuk membuka resep lengkapnya di Kalkulator HPP.</p>
             </div>
             <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#E3EFF8] text-[#1B4E7A]" id="arsipCountTag">0 menu</span>
           </div>
@@ -935,10 +935,10 @@
             <table class="gg-table">
               <thead>
                 <tr>
-                  <th style="width:170px;">Kategori</th>
-                  <th>Nama Menu</th>
-                  <th style="width:270px;">Pasang ke Hari</th>
-                  <th class="text-right" style="width:80px;">Hapus</th>
+                  <th style="width:165px;">Kategori</th>
+                  <th>Nama Menu &amp; Info HPP</th>
+                  <th style="width:265px;">Pasang ke Hari</th>
+                  <th class="text-right" style="width:170px;">Resep HPP / Hapus</th>
                 </tr>
               </thead>
               <tbody id="arsipMenuRows"></tbody>
@@ -954,20 +954,59 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#ECE3D0]">
           <div>
             <h2 class="text-xl font-bold text-[#123D30]">Kalkulator HPP Per Menu &amp; Per Lauk</h2>
-            <p class="text-xs text-[#4B5E57]">Rinci biaya per lauk/komponen, skala batch porsi, biaya operasional, serta harga jual &amp; margin.</p>
+            <p class="text-xs text-[#4B5E57]">Rinci biaya per lauk/komponen, skala batch porsi, biaya operasional, simpan ke Daftar Menu, dan buka kembali kapan saja untuk diedit.</p>
           </div>
           <div class="flex gap-2 flex-wrap">
+            <button type="button" onclick="resetHppForm()" class="gg-btn-soft text-xs py-1.5 px-3">Reset Form</button>
             <button type="button" onclick="loadNasiKuningPreset()" class="gg-btn-soft text-xs py-1.5 px-3">Muat Preset Nasi Kuning</button>
             <button type="button" onclick="copyHppSummaryWa()" class="gg-btn-gold text-xs py-1.5 px-3">Salin Ringkasan WA</button>
             <button type="button" onclick="downloadHppCsv()" class="gg-btn-soft text-xs py-1.5 px-3">Unduh CSV</button>
-            <button type="button" onclick="sendHppToProducts()" class="gg-btn-outline text-xs py-1.5 px-3">Kirim ke Katalog Menu</button>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+        <!-- TOP LOADER & EDITING STATE BAR -->
+        <div class="gg-panel mb-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="hppEditingStateBadge" class="inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full bg-[#E3EFF8] text-[#1B4E7A]">
+              Mode: Buat / Hitung HPP Baru
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <button type="button" id="hppSaveUpdateBtn" onclick="saveHppToCatalog('update')" class="gg-btn-primary text-xs py-1.5 px-3">Simpan Perubahan HPP</button>
+              <button type="button" id="hppSaveNewBtn" onclick="saveHppToCatalog('new')" class="gg-btn-gold text-xs py-1.5 px-3">Simpan sebagai Menu Baru</button>
+              <button type="button" onclick="resetHppForm()" class="gg-btn-soft text-xs py-1.5 px-3">Reset Form</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2 items-end pt-2 border-t border-dashed border-[#D8CCB4]">
+            <div>
+              <label for="hppSavedPicker" class="block text-xs font-semibold mb-1">Daftar HPP Tersimpan / Buka dari Daftar Menu</label>
+              <select id="hppSavedPicker" class="gg-input text-xs" onchange="onSelectSavedHpp(this.value)">
+                <option value="">-- Pilih Menu Tersimpan untuk Dibuka &amp; Diedit HPP-nya --</option>
+              </select>
+            </div>
+            <div class="flex gap-1.5 flex-wrap">
+              <button type="button" onclick="openSelectedSavedHpp()" class="gg-btn-outline text-xs py-2 px-3">Buka &amp; Edit HPP</button>
+              <button type="button" onclick="switchTab('backup-ekspor')" class="gg-btn-soft text-xs py-2 px-3">Lihat Katalog Menu</button>
+            </div>
+          </div>
+
+          <div id="hppSavedChipsList" class="flex flex-wrap gap-1.5 pt-1"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
           <div>
-            <label class="block text-xs font-semibold mb-1">Nama Paket Menu</label>
+            <label class="block text-xs font-semibold mb-1">Nama Paket / Menu *</label>
             <input type="text" id="hppPackageTitle" class="gg-input" oninput="calculateHpp(false)" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1">Kategori Daftar Menu</label>
+            <select id="hppPackageCategory" class="gg-input" onchange="calculateHpp(false)">
+              <option value="Harian">Harian</option>
+              <option value="Lauk">Lauk</option>
+              <option value="Variasi">Variasi</option>
+              <option value="Add-On">Add-On</option>
+              <option value="Acara" selected>Acara</option>
+            </select>
           </div>
           <div>
             <label class="block text-xs font-semibold mb-1">Jumlah Porsi / Batch</label>
@@ -988,7 +1027,7 @@
               <h3 class="text-sm font-bold text-[#123D30]">Komponen Lauk &amp; Bahan</h3>
               <p class="text-[11px] text-[#4B5E57]">Tiap lauk/komponen menghitung total biaya batch dan biaya per porsi.</p>
             </div>
-            <button type="button" onclick="addHppDish()" class="gg-btn-primary text-xs py-1.5 px-3">+ Tambah Lauk / Menu</button>
+            <button type="button" onclick="addHppDish()" class="gg-btn-primary text-xs py-1.5 px-3">+ Tambah Lauk / Komponen</button>
           </div>
           <div id="hppDishesContainer" class="space-y-3"></div>
         </div>
@@ -1188,12 +1227,12 @@
       </div>
     </section>
 
-    <!-- TAB 7: KEUANGAN -->
+    <!-- TAB 7: AKUNTANSI & ARUS KAS -->
     <section id="tab-keuangan" class="tab-section space-y-4">
       <div class="gg-card">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#ECE3D0]">
           <div>
-            <h2 class="text-xl font-bold text-[#123D30]">Keuangan &amp; Rekap Kas</h2>
+            <h2 class="text-xl font-bold text-[#123D30]">Akuntansi &amp; Arus Kas</h2>
             <p class="text-xs text-[#4B5E57]">Pemasukan, DP / pelunasan pesanan harian &amp; acara, pengeluaran/HPP, dan rekap bersih.</p>
           </div>
           <div class="flex gap-2 flex-wrap items-center">
@@ -1260,15 +1299,16 @@
       </div>
     </section>
 
-    <!-- TAB 8: BACKUP & EKSPOR (INCLUDES DIRECTORY & CATALOG MANAGEMENT) -->
+    <!-- TAB 8: MASTER DATA & CADANGAN JSON -->
     <section id="tab-backup-ekspor" class="tab-section space-y-4">
       <div class="gg-card space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#ECE3D0]">
           <div>
-            <h2 class="text-xl font-bold text-[#123D30]">Backup &amp; Ekspor Data Kediri</h2>
-            <p class="text-xs text-[#4B5E57]">Ekspor/impor backup JSON, muat ulang data contoh Kediri, unduh CSV, dan kelola direktori pelanggan &amp; katalog menu.</p>
+            <h2 class="text-xl font-bold text-[#123D30]">Master Data, Katalog Menu &amp; Cadangan JSON</h2>
+            <p class="text-xs text-[#4B5E57]">Kelola Katalog Menu (beserta tombol <strong>Edit HPP</strong>), Data Pelanggan, Identitas Usaha, serta Ekspor/Impor Backup JSON.</p>
           </div>
           <div class="flex gap-2 flex-wrap">
+            <button type="button" onclick="openProfileModal()" class="gg-btn-outline text-xs py-1.5 px-3">Identitas &amp; Rekening</button>
             <button type="button" onclick="exportBackupJson()" class="gg-btn-primary text-xs py-1.5 px-3">Ekspor Backup JSON</button>
             <label class="gg-btn-gold text-xs py-1.5 px-3 cursor-pointer">
               Impor Backup JSON
@@ -1310,7 +1350,7 @@
             <h3 class="text-sm font-bold text-[#123D30]">Pratinjau Snapshot JSON (Tersimpan di localStorage)</h3>
             <button type="button" onclick="refreshJsonPreviewBox()" class="gg-btn-soft text-xs py-1 px-2.5">Segarkan</button>
           </div>
-          <textarea id="jsonSnapshotBox" rows="6" readonly class="gg-input font-mono text-xs"></textarea>
+          <textarea id="jsonSnapshotBox" rows="5" readonly class="gg-input font-mono text-xs"></textarea>
         </div>
       </div>
 
@@ -1375,7 +1415,10 @@
 
         <div class="gg-card">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-lg font-bold text-[#123D30]">Katalog Menu, Lauk &amp; Paket</h3>
+            <div>
+              <h3 class="text-lg font-bold text-[#123D30]">Katalog Menu, Lauk &amp; Paket</h3>
+              <p class="text-[11px] text-[#4B5E57]">Klik <strong>Edit HPP</strong> pada item ber-resep untuk membuka &amp; memperbarui HPP di Kalkulator HPP.</p>
+            </div>
             <button type="button" onclick="resetProductForm()" class="gg-btn-soft text-xs">+ Baru</button>
           </div>
           <form onsubmit="submitProductForm(event)" class="space-y-2.5 mb-3">
@@ -1406,9 +1449,9 @@
             <table class="gg-table">
               <thead>
                 <tr>
-                  <th>Nama</th>
+                  <th>Nama &amp; Resep HPP</th>
                   <th>Kategori</th>
-                  <th class="text-right">Harga</th>
+                  <th class="text-right">Harga Jual</th>
                   <th>Aksi</th>
                 </tr>
               </thead>
@@ -1500,7 +1543,7 @@
   <div id="ggToastContainer" class="fixed bottom-4 right-4 z-[80] space-y-2 max-w-xs no-print"></div>
 
   <script>
-    const STORAGE_KEY = 'vmcatering_gudeg_gurih_v2';
+    const STORAGE_KEY = 'vmcatering_gudeg_gurih_v3';
     const DAYS_INDO = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const MATRIX_DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const ALL_DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
@@ -1615,9 +1658,9 @@
       { id: 'm-4', category: 'Karbohidrat', name: 'Nasi Liwet' },
       { id: 'm-5', category: 'Karbohidrat', name: 'Nasi Daun Jeruk' },
       { id: 'm-6', category: 'Karbohidrat', name: 'Lontong' },
-      { id: 'm-7', category: 'Lauk Utama', name: 'Gudeg Nangka & Ayam Suwir' },
+      { id: 'm-7', category: 'Lauk Utama', name: 'Nasi Kotak Gudeg Komplit' },
       { id: 'm-8', category: 'Lauk Utama', name: 'Ayam Lodho Kediri' },
-      { id: 'm-9', category: 'Lauk Utama', name: 'Ayam Goreng Lengkuas' },
+      { id: 'm-9', category: 'Lauk Utama', name: 'Paket Nasi Kuning Komplit' },
       { id: 'm-10', category: 'Lauk Utama', name: 'Rawon Daging' },
       { id: 'm-11', category: 'Lauk Utama', name: 'Asem-Asem Daging' },
       { id: 'm-12', category: 'Lauk Utama', name: 'Mangut Lele Asap' },
@@ -1639,7 +1682,119 @@
       { id: 'm-28', category: 'Pelengkap', name: 'Sambal Bawang' }
     ];
 
+    function createDefaultHppRecipes() {
+      const nasiKuningRecipe = {
+        packageName: 'Paket Nasi Kuning Komplit',
+        packageCategory: 'Acara',
+        batchPortions: 40,
+        marginPercent: 35,
+        manualSellPrice: 25000,
+        bahanBatch: 342500,
+        opBatch: 270000,
+        totalBatch: 612500,
+        hppPerPortion: 15313,
+        profitPerPortion: 9687,
+        updatedAt: '2026-12-11T08:00:00.000Z',
+        dishGroups: [
+          {
+            id: 'dg-nasi-kuning',
+            dishName: 'Nasi Kuning',
+            ingredients: [
+              { id: 'ing-1', name: 'Beras Putih', packPrice: 145000, packSize: 10, unit: 'kg', usage: 5.5 },
+              { id: 'ing-2', name: 'Santan & Kunyit Bumbu', packPrice: 18000, packSize: 1, unit: 'liter', usage: 1.5 }
+            ]
+          },
+          {
+            id: 'dg-ayam-lengkuas',
+            dishName: 'Ayam Goreng Lengkuas',
+            ingredients: [
+              { id: 'ing-3', name: 'Ayam Potong Segar', packPrice: 36000, packSize: 1, unit: 'kg', usage: 5 },
+              { id: 'ing-4', name: 'Lengkuas & Bumbu Ungkep', packPrice: 22000, packSize: 1, unit: 'kg', usage: 1 }
+            ]
+          },
+          {
+            id: 'dg-kering-tempe',
+            dishName: 'Kering Tempe',
+            ingredients: [
+              { id: 'ing-5', name: 'Tempe & Gula Merah', packPrice: 18000, packSize: 1, unit: 'kg', usage: 1.8 }
+            ]
+          },
+          {
+            id: 'dg-perkedel',
+            dishName: 'Perkedel',
+            ingredients: [
+              { id: 'ing-6', name: 'Kentang & Telur', packPrice: 24000, packSize: 1, unit: 'kg', usage: 2.2 }
+            ]
+          },
+          {
+            id: 'dg-sambal',
+            dishName: 'Sambal',
+            ingredients: [
+              { id: 'ing-7', name: 'Cabai Rawit, Bawang & Terasi', packPrice: 32000, packSize: 1, unit: 'kg', usage: 0.9 }
+            ]
+          }
+        ],
+        operational: {
+          tenaga: 140000,
+          gas: 28000,
+          minyak: 25000,
+          kemasan: 60000,
+          lain: 17000
+        }
+      };
+
+      const gudegKomplitRecipe = {
+        packageName: 'Nasi Kotak Gudeg Komplit',
+        packageCategory: 'Acara',
+        batchPortions: 50,
+        marginPercent: 35,
+        manualSellPrice: 28000,
+        bahanBatch: 595000,
+        opBatch: 320000,
+        totalBatch: 915000,
+        hppPerPortion: 18300,
+        profitPerPortion: 9700,
+        updatedAt: '2026-12-11T08:15:00.000Z',
+        dishGroups: [
+          {
+            id: 'dg-gdg-nasi',
+            dishName: 'Nasi Putih Pulen',
+            ingredients: [
+              { id: 'ing-g1', name: 'Beras Mentik Wangi', packPrice: 150000, packSize: 10, unit: 'kg', usage: 6.5 }
+            ]
+          },
+          {
+            id: 'dg-gdg-nangka',
+            dishName: 'Gudeg Nangka & Krecek',
+            ingredients: [
+              { id: 'ing-g2', name: 'Nangka Muda & Santan Kental', packPrice: 22000, packSize: 1, unit: 'kg', usage: 6 },
+              { id: 'ing-g3', name: 'Krecek Sapi & Gula Aren', packPrice: 65000, packSize: 1, unit: 'kg', usage: 1.5 }
+            ]
+          },
+          {
+            id: 'dg-gdg-ayam',
+            dishName: 'Ayam Opor Suwir & Telur Pindang',
+            ingredients: [
+              { id: 'ing-g4', name: 'Ayam Kampung / Pejantan', packPrice: 42000, packSize: 1, unit: 'kg', usage: 4.5 },
+              { id: 'ing-g5', name: 'Telur Ayam Negeri (50 butir)', packPrice: 1800, packSize: 1, unit: 'butir', usage: 50 }
+            ]
+          }
+        ],
+        operational: {
+          tenaga: 160000,
+          gas: 35000,
+          minyak: 20000,
+          kemasan: 85000,
+          lain: 20000
+        }
+      };
+
+      return { nasiKuningRecipe, gudegKomplitRecipe };
+    }
+
     function createDefaultAppState() {
+      const { nasiKuningRecipe, gudegKomplitRecipe } = createDefaultHppRecipes();
+
       return {
         profile: {
           name: 'Gudeg Gurih',
@@ -1649,10 +1804,10 @@
           paymentInfo: 'BCA 123-456-7890 a.n. Gudeg Gurih\nBRI 0091-01-045678-50-3 a.n. Gudeg Gurih\nQRIS: Gudeg Gurih Kediri',
           logoUrl: ''
         },
-        activeDate: '2026-12-11',
+        activeDate: '2026-12-13',
         activeWeekKey: '2026-12-07',
         checklistByDate: {
-          '2026-12-11': [
+          '2026-12-13': [
             { id: 'chk-1', label: 'Cek stok beras, santan & bumbu dapur (Ngasem)', done: true },
             { id: 'chk-2', label: 'Masak gudeg, ayam lodho & sayur sesuai jadwal', done: true },
             { id: 'chk-3', label: 'Siapkan kemasan box / bento thinwall & pelengkap', done: false },
@@ -1667,8 +1822,8 @@
           { id: 'p-3', name: 'Tanpa Nasi', category: 'Variasi', price: 15000 },
           { id: 'p-4', name: 'Tambah Telur Pindang', category: 'Add-On', price: 5000 },
           { id: 'p-5', name: 'Tambah Sambal Krecek', category: 'Add-On', price: 6000 },
-          { id: 'p-6', name: 'Nasi Kotak Gudeg Komplit', category: 'Acara', price: 28000 },
-          { id: 'p-7', name: 'Bento Thinwall Nasi Kuning', category: 'Acara', price: 25000 },
+          { id: 'p-6', name: 'Nasi Kotak Gudeg Komplit', category: 'Acara', price: 28000, hppRecipe: JSON.parse(JSON.stringify(gudegKomplitRecipe)) },
+          { id: 'p-7', name: 'Paket Nasi Kuning Komplit', category: 'Acara', price: 25000, hppRecipe: JSON.parse(JSON.stringify(nasiKuningRecipe)) },
           { id: 'p-8', name: 'Tumpeng Tampah Mini (10 Porsi)', category: 'Acara', price: 320000 }
         ],
         customers: [
@@ -1792,7 +1947,7 @@
             customerId: 'c-4',
             customerName: 'Keluarga Pak Santoso',
             phone: '0856-4911-7700',
-            date: '2026-12-12',
+            date: '2026-12-14',
             deliveryTime: '09.30 WIB',
             status: 'DP',
             paidAmount: 400000,
@@ -1809,7 +1964,7 @@
             customerId: 'c-2',
             customerName: 'Puskesmas Ngasem',
             phone: '0813-5522-8899',
-            date: '2026-12-11',
+            date: '2026-12-13',
             deliveryTime: '08.30 WIB',
             status: 'Lunas',
             paidAmount: 500000,
@@ -1817,71 +1972,29 @@
             notes: 'Sudah lunas',
             sent: false,
             items: [
-              { name: 'Bento Thinwall Nasi Kuning', qty: 20, price: 25000 }
+              { name: 'Paket Nasi Kuning Komplit', qty: 20, price: 25000 }
             ]
           }
         ],
         hpp: {
-          packageName: 'Paket Nasi Kuning Komplit',
-          batchPortions: 40,
-          marginPercent: 35,
-          manualSellPrice: 24000,
-          dishGroups: [
-            {
-              id: 'dg-nasi-kuning',
-              dishName: 'Nasi Kuning',
-              ingredients: [
-                { id: 'ing-1', name: 'Beras Putih', packPrice: 145000, packSize: 10, unit: 'kg', usage: 5.5 },
-                { id: 'ing-2', name: 'Santan & Kunyit Bumbu', packPrice: 18000, packSize: 1, unit: 'liter', usage: 1.5 }
-              ]
-            },
-            {
-              id: 'dg-ayam-lengkuas',
-              dishName: 'Ayam Goreng Lengkuas',
-              ingredients: [
-                { id: 'ing-3', name: 'Ayam Potong Segar', packPrice: 36000, packSize: 1, unit: 'kg', usage: 5 },
-                { id: 'ing-4', name: 'Lengkuas & Bumbu Ungkep', packPrice: 22000, packSize: 1, unit: 'kg', usage: 1 }
-              ]
-            },
-            {
-              id: 'dg-kering-tempe',
-              dishName: 'Kering Tempe',
-              ingredients: [
-                { id: 'ing-5', name: 'Tempe & Gula Merah', packPrice: 18000, packSize: 1, unit: 'kg', usage: 1.8 }
-              ]
-            },
-            {
-              id: 'dg-perkedel',
-              dishName: 'Perkedel',
-              ingredients: [
-                { id: 'ing-6', name: 'Kentang & Telur', packPrice: 24000, packSize: 1, unit: 'kg', usage: 2.2 }
-              ]
-            },
-            {
-              id: 'dg-sambal',
-              dishName: 'Sambal',
-              ingredients: [
-                { id: 'ing-7', name: 'Cabai Rawit, Bawang & Terasi', packPrice: 32000, packSize: 1, unit: 'kg', usage: 0.9 }
-              ]
-            }
-          ],
-          operational: {
-            tenaga: 140000,
-            gas: 28000,
-            minyak: 25000,
-            kemasan: 60000,
-            lain: 17000
-          }
+          editingProductId: 'p-7',
+          packageName: nasiKuningRecipe.packageName,
+          packageCategory: nasiKuningRecipe.packageCategory,
+          batchPortions: nasiKuningRecipe.batchPortions,
+          marginPercent: nasiKuningRecipe.marginPercent,
+          manualSellPrice: nasiKuningRecipe.manualSellPrice,
+          dishGroups: JSON.parse(JSON.stringify(nasiKuningRecipe.dishGroups)),
+          operational: JSON.parse(JSON.stringify(nasiKuningRecipe.operational))
         },
         ledger: [
           { id: 'l-1', date: '2026-12-08', type: 'Pemasukan', category: 'DP Acara', desc: 'DP Syukuran Keluarga Pak Santoso (Doko)', amount: 400000 },
           { id: 'l-2', date: '2026-12-09', type: 'Pengeluaran', category: 'Belanja Bahan', desc: 'Belanja beras, ayam, kentang & bumbu di Ngasem', amount: 680000 },
           { id: 'l-3', date: '2026-12-10', type: 'Pemasukan', category: 'Makan Siang Harian', desc: 'Pembayaran makan siang mingguan Ibu Sulastri', amount: 455000 },
-          { id: 'l-4', date: '2026-12-11', type: 'Pemasukan', category: 'Pelunasan Acara', desc: 'Pelunasan Bento Nasi Kuning Puskesmas Ngasem', amount: 500000 }
+          { id: 'l-4', date: '2026-12-13', type: 'Pemasukan', category: 'Pelunasan Acara', desc: 'Pelunasan Paket Nasi Kuning Puskesmas Ngasem', amount: 500000 }
         ],
         receipt: {
           docType: 'TAGIHAN / INVOICE',
-          date: '2026-12-11',
+          date: '2026-12-13',
           recipientName: 'Keluarga Pak Santoso',
           recipientPhone: '0856-4911-7700',
           recipientOrg: '',
@@ -1898,6 +2011,35 @@
       };
     }
 
+    function migrateImportedState(rawObj) {
+      const def = createDefaultAppState();
+      if (!rawObj || typeof rawObj !== 'object') return def;
+
+      const merged = {
+        ...def,
+        ...rawObj,
+        profile: { ...def.profile, ...(rawObj.profile || {}) },
+        checklistByDate: { ...def.checklistByDate, ...(rawObj.checklistByDate || {}) },
+        weeklyMenus: (rawObj.weeklyMenus && typeof rawObj.weeklyMenus === 'object')
+          ? { ...def.weeklyMenus, ...rawObj.weeklyMenus }
+          : def.weeklyMenus,
+        arsipMenu: Array.isArray(rawObj.arsipMenu) && rawObj.arsipMenu.length ? rawObj.arsipMenu : def.arsipMenu,
+        products: Array.isArray(rawObj.products) && rawObj.products.length ? rawObj.products : (Array.isArray(rawObj.menuCatalog) ? rawObj.menuCatalog : def.products),
+        customers: Array.isArray(rawObj.customers) && rawObj.customers.length ? rawObj.customers : def.customers,
+        dailyOrders: Array.isArray(rawObj.dailyOrders) ? rawObj.dailyOrders : def.dailyOrders,
+        eventOrders: Array.isArray(rawObj.eventOrders) ? rawObj.eventOrders : def.eventOrders,
+        ledger: Array.isArray(rawObj.ledger) ? rawObj.ledger : def.ledger,
+        hpp: {
+          ...def.hpp,
+          ...(rawObj.hpp || {}),
+          operational: { ...def.hpp.operational, ...((rawObj.hpp && rawObj.hpp.operational) || {}) }
+        },
+        receipt: { ...def.receipt, ...(rawObj.receipt || {}) }
+      };
+
+      return merged;
+    }
+
     let appState = loadAppState();
 
     function loadAppState() {
@@ -1905,23 +2047,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return createDefaultAppState();
         const parsed = JSON.parse(raw);
-        const def = createDefaultAppState();
-        return {
-          ...def,
-          ...parsed,
-          profile: { ...def.profile, ...(parsed.profile || {}) },
-          checklistByDate: { ...def.checklistByDate, ...(parsed.checklistByDate || {}) },
-          weeklyMenus: { ...def.weeklyMenus, ...(parsed.weeklyMenus || {}) },
-          arsipMenu: Array.isArray(parsed.arsipMenu) && parsed.arsipMenu.length ? parsed.arsipMenu : def.arsipMenu,
-          dailyOrders: Array.isArray(parsed.dailyOrders) && parsed.dailyOrders.length ? parsed.dailyOrders : def.dailyOrders,
-          eventOrders: Array.isArray(parsed.eventOrders) && parsed.eventOrders.length ? parsed.eventOrders : def.eventOrders,
-          hpp: {
-            ...def.hpp,
-            ...(parsed.hpp || {}),
-            operational: { ...def.hpp.operational, ...((parsed.hpp && parsed.hpp.operational) || {}) }
-          },
-          receipt: { ...def.receipt, ...(parsed.receipt || {}) }
-        };
+        return migrateImportedState(parsed);
       } catch (err) {
         return createDefaultAppState();
       }
@@ -1952,16 +2078,16 @@
     }
 
     function addDaysIso(iso, delta) {
-      const [y, m, d] = (iso || '2026-12-11').split('-').map(Number);
+      const [y, m, d] = (iso || '2026-12-13').split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       dt.setDate(dt.getDate() + delta);
       return formatIsoDate(dt);
     }
 
     function getDayNameIndo(iso) {
-      const [y, m, d] = (iso || '2026-12-11').split('-').map(Number);
+      const [y, m, d] = (iso || '2026-12-13').split('-').map(Number);
       const dt = new Date(y, m - 1, d);
-      return isNaN(dt.getTime()) ? 'Jumat' : DAYS_INDO[dt.getDay()];
+      return isNaN(dt.getTime()) ? 'Minggu' : DAYS_INDO[dt.getDay()];
     }
 
     function getWeekMonday(iso) {
@@ -1981,7 +2107,7 @@
       }`;
       el.textContent = message;
       wrap.appendChild(el);
-      setTimeout(() => el.remove(), 2700);
+      setTimeout(() => el.remove(), 2800);
     }
 
     function copyTextToClipboard(text, toastMsg) {
@@ -2030,7 +2156,11 @@
       }
       if (tabName === 'pesanan-acara') renderEventOrdersTable();
       if (tabName === 'menu-mingguan') renderMatrixTab();
-      if (tabName === 'kalkulator-hpp') calculateHpp(false);
+      if (tabName === 'kalkulator-hpp') {
+        syncHppInputs();
+        renderHppDishes();
+        calculateHpp(false);
+      }
       if (tabName === 'nota-tagihan') renderReceiptView();
       if (tabName === 'keuangan') renderFinanceTab();
       if (tabName === 'backup-ekspor') {
@@ -2157,7 +2287,7 @@
 
     function renderTodayTab() {
       const dateInput = document.getElementById('todayDateInput');
-      if (!dateInput.value) dateInput.value = appState.activeDate || '2026-12-11';
+      if (!dateInput.value) dateInput.value = appState.activeDate || '2026-12-13';
       appState.activeDate = dateInput.value;
       saveAppState();
 
@@ -2170,7 +2300,7 @@
       const weekRec = ensureWeekRecord(monday);
       const refDay = dayIndo === 'Minggu' ? 'Sabtu' : dayIndo;
       document.getElementById('todayMenuDayLabel').textContent = `${dayIndo}${dayIndo === 'Minggu' ? ' (Acuan Sabtu)' : ''}`;
-      document.getElementById('todayMenuWeekCaption').textContent = `Pekan Senin ${monday} — tersinkron ke Menu Mingguan.`;
+      document.getElementById('todayMenuWeekCaption').textContent = `Pekan Senin ${monday} — tersinkron ke Rancang Menu Mingguan.`;
 
       document.getElementById('todayMenuInputsGrid').innerHTML = MENU_CATEGORIES.map(cat => `
         <div>
@@ -2336,7 +2466,7 @@
       const inp = document.getElementById('newChecklistInput');
       const txt = inp.value.trim();
       if (!txt) return;
-      const iso = appState.activeDate || '2026-12-11';
+      const iso = appState.activeDate || '2026-12-13';
       const list = ensureChecklistForDate(iso);
       list.push({ id: 'chk-' + Date.now(), label: txt, done: false });
       inp.value = '';
@@ -2351,7 +2481,7 @@
     }
 
     function resetTodayChecklist() {
-      const iso = appState.activeDate || '2026-12-11';
+      const iso = appState.activeDate || '2026-12-13';
       delete appState.checklistByDate[iso];
       ensureChecklistForDate(iso);
       saveAppState();
@@ -2384,7 +2514,7 @@
     }
 
     function refreshTodayWa(silent = true) {
-      const iso = appState.activeDate || '2026-12-11';
+      const iso = appState.activeDate || '2026-12-13';
       const dayIndo = getDayNameIndo(iso);
       const monday = getWeekMonday(iso);
       const weekRec = ensureWeekRecord(monday);
@@ -2530,7 +2660,7 @@
       document.getElementById('dailyCustName').value = '';
       document.getElementById('dailyCustPhone').value = '';
       document.getElementById('dailyCustOrg').value = '';
-      document.getElementById('dailyStartDate').value = appState.activeDate || '2026-12-11';
+      document.getElementById('dailyStartDate').value = appState.activeDate || '2026-12-13';
       document.getElementById('dailyEndDate').value = '';
       document.getElementById('dailyStatusSelect').value = 'Aktif';
       document.getElementById('dailyPayStatusSelect').value = 'Belum Bayar';
@@ -2543,6 +2673,7 @@
 
     function renderDailyDaysForm(daysMap) {
       const container = document.getElementById('dailyDaysContainer');
+      if (!container) return;
       container.innerHTML = ALL_DAYS.map(day => {
         const cfg = (daysMap && daysMap[day]) || { active: false, items: [] };
         const items = Array.isArray(cfg.items) ? cfg.items : [];
@@ -2702,7 +2833,8 @@
         paid = 0;
         paidInp.value = 0;
       }
-      document.getElementById('dailyWeekSummaryTag').textContent = `Pekan: ${wp} porsi | ${formatRp(ws)} (${paySt})`;
+      const sumTag = document.getElementById('dailyWeekSummaryTag');
+      if (sumTag) sumTag.textContent = `Pekan: ${wp} porsi | ${formatRp(ws)} (${paySt})`;
     }
 
     function submitDailyOrder(ev) {
@@ -2879,7 +3011,7 @@
       document.getElementById('eventCustSelect').value = '';
       document.getElementById('eventCustName').value = '';
       document.getElementById('eventCustPhone').value = '';
-      document.getElementById('eventDateField').value = appState.activeDate || '2026-12-11';
+      document.getElementById('eventDateField').value = appState.activeDate || '2026-12-13';
       document.getElementById('eventTimeField').value = '09.30 WIB';
       document.getElementById('eventPayStatusField').value = 'Belum Bayar';
       document.getElementById('eventPaidField').value = 0;
@@ -2920,7 +3052,7 @@
 
     function addEventLineItem() {
       const list = readEventLineItems();
-      list.push({ name: 'Bento Thinwall Nasi Kuning', qty: 20, price: 25000 });
+      list.push({ name: 'Paket Nasi Kuning Komplit', qty: 20, price: 25000 });
       renderEventLineItems(list);
     }
 
@@ -3018,7 +3150,7 @@
     function renderEventOrdersTable() {
       const tbody = document.getElementById('eventOrdersRows');
       const list = appState.eventOrders || [];
-      const refIso = appState.activeDate || '2026-12-11';
+      const refIso = appState.activeDate || '2026-12-13';
       const h2Iso = addDaysIso(refIso, 2);
 
       tbody.innerHTML = list.length ? list.map(ev => {
@@ -3050,7 +3182,7 @@
       }).join('') : `<tr><td colspan="7" class="text-center py-4 text-[#4B5E57]">Belum ada pesanan acara.</td></tr>`;
     }
 
-    /* TAB 4: MENU MINGGUAN + ARSIP MENU */
+    /* TAB 4: RANCANG MENU MINGGUAN & ARSIP MENU */
     function renderMatrixTab() {
       const monday = getWeekMonday(appState.activeWeekKey || '2026-12-07');
       appState.activeWeekKey = monday;
@@ -3101,7 +3233,7 @@
     }
 
     function goThisMatrixWeek() {
-      appState.activeWeekKey = getWeekMonday(appState.activeDate || '2026-12-11');
+      appState.activeWeekKey = getWeekMonday(appState.activeDate || '2026-12-13');
       ensureWeekRecord(appState.activeWeekKey);
       saveAppState();
       renderMatrixTab();
@@ -3109,7 +3241,7 @@
 
     function createNextMatrixWeek() {
       const keys = Object.keys(appState.weeklyMenus).sort();
-      const last = keys.length ? keys[keys.length - 1] : getWeekMonday(appState.activeDate || '2026-12-11');
+      const last = keys.length ? keys[keys.length - 1] : getWeekMonday(appState.activeDate || '2026-12-13');
       const nextMon = addDaysIso(last, 7);
       appState.activeWeekKey = nextMon;
       ensureWeekRecord(nextMon);
@@ -3126,30 +3258,59 @@
     }
 
     function renderArsipMenu() {
-      const q = (document.getElementById('arsipQueryInput').value || '').trim().toLowerCase();
-      const cat = document.getElementById('arsipCategoryFilter').value;
+      const q = (document.getElementById('arsipQueryInput')?.value || '').trim().toLowerCase();
+      const cat = document.getElementById('arsipCategoryFilter')?.value || '';
       const filtered = (appState.arsipMenu || []).filter(item =>
         (!cat || item.category === cat) &&
         (!q || item.name.toLowerCase().includes(q) || item.category.toLowerCase().includes(q))
       );
       document.getElementById('arsipCountTag').textContent = `${filtered.length} menu`;
 
-      document.getElementById('arsipMenuRows').innerHTML = filtered.length ? filtered.map(it => `
-        <tr>
-          <td>
-            <select class="gg-input text-xs" onchange="updateArsipEntry('${it.id}', 'category', this.value)">
-              ${MENU_CATEGORIES.map(c => `<option value="${c}" ${it.category === c ? 'selected' : ''}>${c}</option>`).join('')}
-            </select>
-          </td>
-          <td><input type="text" class="gg-input text-xs" value="${escapeHtml(it.name)}" onchange="updateArsipEntry('${it.id}', 'name', this.value)" /></td>
-          <td>
-            <div class="flex gap-1 flex-wrap">
-              ${MATRIX_DAYS.map(d => `<button type="button" onclick="applyArsipToDay('${it.id}', '${d}')" class="gg-btn-soft text-[11px] py-1 px-2">${d.slice(0, 3)}</button>`).join('')}
-            </div>
-          </td>
-          <td class="text-right"><button type="button" onclick="deleteArsipEntry('${it.id}')" class="gg-btn-danger py-1 px-2">Hapus</button></td>
-        </tr>
-      `).join('') : `<tr><td colspan="4" class="text-center py-4 text-[#4B5E57]">Tidak ada menu yang cocok.</td></tr>`;
+      document.getElementById('arsipMenuRows').innerHTML = filtered.length ? filtered.map(it => {
+        const linkedProd = (appState.products || []).find(p => p.hppRecipe && p.name.toLowerCase() === (it.name || '').toLowerCase());
+        return `
+          <tr>
+            <td>
+              <select class="gg-input text-xs" onchange="updateArsipEntry('${it.id}', 'category', this.value)">
+                ${MENU_CATEGORIES.map(c => `<option value="${c}" ${it.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </td>
+            <td>
+              <input type="text" class="gg-input text-xs" value="${escapeHtml(it.name)}" onchange="updateArsipEntry('${it.id}', 'name', this.value)" />
+              ${linkedProd ? `<div class="text-[11px] text-[#145338] font-semibold mt-1">HPP: ${formatRp(linkedProd.hppRecipe.hppPerPortion)}/porsi | Jual: ${formatRp(linkedProd.price)}</div>` : ''}
+            </td>
+            <td>
+              <div class="flex gap-1 flex-wrap">
+                ${MATRIX_DAYS.map(d => `<button type="button" onclick="applyArsipToDay('${it.id}', '${d}')" class="gg-btn-soft text-[11px] py-1 px-2">${d.slice(0, 3)}</button>`).join('')}
+              </div>
+            </td>
+            <td class="text-right">
+              <div class="flex justify-end gap-1 flex-wrap">
+                ${linkedProd
+                  ? `<button type="button" onclick="loadSavedHppByProductId('${linkedProd.id}')" class="gg-btn-gold text-[11px] py-1 px-2">Edit HPP</button>`
+                  : `<button type="button" onclick="startNewHppFromArsip('${it.id}')" class="gg-btn-outline text-[11px] py-1 px-2">Hitung HPP</button>`}
+                <button type="button" onclick="deleteArsipEntry('${it.id}')" class="gg-btn-danger py-1 px-2">Hapus</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="4" class="text-center py-4 text-[#4B5E57]">Tidak ada menu yang cocok.</td></tr>`;
+    }
+
+    function startNewHppFromArsip(arsipId) {
+      const item = (appState.arsipMenu || []).find(x => x.id === arsipId);
+      if (!item) return;
+      const existing = (appState.products || []).find(p => p.hppRecipe && p.name.toLowerCase() === item.name.toLowerCase());
+      if (existing) {
+        loadSavedHppByProductId(existing.id);
+        return;
+      }
+      appState.hpp.editingProductId = '';
+      appState.hpp.packageName = item.name;
+      appState.hpp.packageCategory = item.category === 'Lauk Utama' || item.category === 'Lauk Pendamping' ? 'Lauk' : 'Harian';
+      saveAppState();
+      switchTab('kalkulator-hpp');
+      showToast(`Menghitung HPP baru untuk "${item.name}".`);
     }
 
     function addArsipEntry() {
@@ -3169,6 +3330,7 @@
       if (!item || !val.trim()) return;
       item[field] = val.trim();
       saveAppState();
+      renderArsipMenu();
       showToast('Arsip Menu diperbarui.');
     }
 
@@ -3225,6 +3387,8 @@
     function syncHppInputs() {
       const h = appState.hpp;
       document.getElementById('hppPackageTitle').value = h.packageName || '';
+      const catSel = document.getElementById('hppPackageCategory');
+      if (catSel) catSel.value = h.packageCategory || 'Acara';
       document.getElementById('hppBatchSize').value = Number(h.batchPortions) || 40;
       document.getElementById('hppMarginSlider').value = Number(h.marginPercent) || 35;
       document.getElementById('hppMarginNum').value = Number(h.marginPercent) || 35;
@@ -3235,6 +3399,144 @@
       document.getElementById('hppOpMinyak').value = Number(op.minyak) || 0;
       document.getElementById('hppOpKemasan').value = Number(op.kemasan) || 0;
       document.getElementById('hppOpLain').value = Number(op.lain) || 0;
+      updateHppEditingBanner();
+      renderSavedHppSelector();
+    }
+
+    function updateHppEditingBanner() {
+      const badge = document.getElementById('hppEditingStateBadge');
+      const updateBtn = document.getElementById('hppSaveUpdateBtn');
+      const newBtn = document.getElementById('hppSaveNewBtn');
+      if (!badge) return;
+      const editId = appState.hpp.editingProductId || '';
+      const targetProd = editId ? (appState.products || []).find(p => p.id === editId) : null;
+      if (targetProd) {
+        badge.className = 'inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full bg-[#F5EBD4] text-[#8A682E] border border-[#B69252]';
+        badge.textContent = `Sedang Mengedit HPP: ${targetProd.name}`;
+        if (updateBtn) updateBtn.textContent = 'Simpan Perubahan HPP';
+        if (newBtn) newBtn.textContent = 'Simpan sebagai Menu Baru';
+      } else {
+        appState.hpp.editingProductId = '';
+        badge.className = 'inline-flex items-center gap-2 text-xs font-bold px-3 py-1.5 rounded-full bg-[#E3EFF8] text-[#1B4E7A]';
+        badge.textContent = 'Mode: Buat / Hitung HPP Baru';
+        if (updateBtn) updateBtn.textContent = 'Simpan ke Daftar Menu';
+        if (newBtn) newBtn.textContent = 'Simpan sebagai Menu Baru';
+      }
+    }
+
+    function renderSavedHppSelector() {
+      const picker = document.getElementById('hppSavedPicker');
+      const chipsBox = document.getElementById('hppSavedChipsList');
+      const savedProducts = (appState.products || []).filter(p => p && p.hppRecipe);
+      const currentEditId = appState.hpp.editingProductId || '';
+
+      if (picker) {
+        picker.innerHTML = `<option value="">-- Pilih Menu Tersimpan (${savedProducts.length} resep HPP) --</option>` +
+          savedProducts.map(p => {
+            const r = p.hppRecipe;
+            return `<option value="${escapeHtml(p.id)}" ${p.id === currentEditId ? 'selected' : ''}>${escapeHtml(p.name)} [${escapeHtml(p.category || 'Acara')}] — HPP ${formatRp(r.hppPerPortion)}/porsi | Jual ${formatRp(p.price)}</option>`;
+          }).join('');
+      }
+
+      if (chipsBox) {
+        if (!savedProducts.length) {
+          chipsBox.innerHTML = `<span class="text-[11px] text-[#4B5E57]">Belum ada resep HPP tersimpan di Daftar Menu. Klik "Simpan Perubahan HPP" atau "Simpan sebagai Menu Baru" untuk menyimpannya.</span>`;
+        } else {
+          chipsBox.innerHTML = savedProducts.map(p => {
+            const isEditing = p.id === currentEditId;
+            return `
+              <button type="button" onclick="loadSavedHppByProductId('${escapeHtml(p.id)}')"
+                class="text-xs font-semibold px-2.5 py-1 rounded-full border transition cursor-pointer ${
+                  isEditing
+                    ? 'bg-[#123D30] text-[#F5F0E4] border-[#B69252]'
+                    : 'bg-white text-[#123D30] border-[#D8CCB4] hover:bg-[#F5EBD4]'
+                }">
+                ${isEditing ? '✎ ' : ''}${escapeHtml(p.name)} (${formatRp(p.hppRecipe.hppPerPortion)} &rarr; ${formatRp(p.price)})
+              </button>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    function onSelectSavedHpp(prodId) {
+      if (!prodId) return;
+      loadSavedHppByProductId(prodId);
+    }
+
+    function openSelectedSavedHpp() {
+      const picker = document.getElementById('hppSavedPicker');
+      const prodId = picker && picker.value;
+      if (!prodId) {
+        showToast('Pilih salah satu menu tersimpan terlebih dahulu.', true);
+        return;
+      }
+      loadSavedHppByProductId(prodId);
+    }
+
+    function loadSavedHppByProductId(prodId) {
+      const prod = (appState.products || []).find(p => p.id === prodId);
+      if (!prod || !prod.hppRecipe) {
+        showToast('Resep HPP tidak ditemukan pada item menu tersebut.', true);
+        return;
+      }
+      const rec = JSON.parse(JSON.stringify(prod.hppRecipe));
+      appState.hpp = {
+        editingProductId: prod.id,
+        packageName: prod.name || rec.packageName || 'Menu Katering',
+        packageCategory: prod.category || rec.packageCategory || 'Acara',
+        batchPortions: Math.max(1, Number(rec.batchPortions) || 1),
+        marginPercent: Math.max(1, Math.min(90, Number(rec.marginPercent) || 35)),
+        manualSellPrice: Math.max(0, Number(prod.price) || Number(rec.manualSellPrice) || 0),
+        dishGroups: Array.isArray(rec.dishGroups) && rec.dishGroups.length
+          ? rec.dishGroups
+          : [{ id: 'dg-' + Date.now(), dishName: prod.name, ingredients: [] }],
+        operational: {
+          tenaga: Number(rec.operational && rec.operational.tenaga) || 0,
+          gas: Number(rec.operational && rec.operational.gas) || 0,
+          minyak: Number(rec.operational && rec.operational.minyak) || 0,
+          kemasan: Number(rec.operational && rec.operational.kemasan) || 0,
+          lain: Number(rec.operational && rec.operational.lain) || 0
+        }
+      };
+      saveAppState();
+      syncHppInputs();
+      renderHppDishes();
+      calculateHpp(false);
+      switchTab('kalkulator-hpp');
+      showToast(`Membuka resep HPP "${prod.name}" untuk diedit.`);
+    }
+
+    function resetHppForm() {
+      appState.hpp = {
+        editingProductId: '',
+        packageName: 'Menu Baru',
+        packageCategory: 'Acara',
+        batchPortions: 30,
+        marginPercent: 35,
+        manualSellPrice: 0,
+        dishGroups: [
+          {
+            id: 'dg-' + Date.now(),
+            dishName: 'Lauk Utama',
+            ingredients: [
+              { id: 'ing-' + Date.now(), name: 'Bahan Utama', packPrice: 30000, packSize: 1, unit: 'kg', usage: 2 }
+            ]
+          }
+        ],
+        operational: {
+          tenaga: 100000,
+          gas: 20000,
+          minyak: 15000,
+          kemasan: 45000,
+          lain: 10000
+        }
+      };
+      saveAppState();
+      syncHppInputs();
+      renderHppDishes();
+      calculateHpp(true);
+      showToast('Form Kalkulator HPP direset ke mode menu baru.');
     }
 
     function syncMarginFromSlider(val) {
@@ -3256,7 +3558,7 @@
         <div class="bg-white rounded-xl p-3 border border-[#D8CCB4] border-l-4 border-l-[#B69252]">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#F5EBD4] text-[#8A682E]">Lauk / Menu</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#F5EBD4] text-[#8A682E]">Lauk / Komponen</span>
               <input type="text" class="gg-input !w-64 font-bold text-xs" value="${escapeHtml(grp.dishName)}"
                 onchange="renameHppDish('${grp.id}', this.value)" />
             </div>
@@ -3360,6 +3662,7 @@
 
     function calculateHpp(recomputeSell = true) {
       const pkg = document.getElementById('hppPackageTitle').value.trim() || 'Paket Nasi Kuning Komplit';
+      const pkgCat = (document.getElementById('hppPackageCategory') && document.getElementById('hppPackageCategory').value) || 'Acara';
       const portions = Math.max(1, Number(document.getElementById('hppBatchSize').value) || 1);
       const margin = Math.max(1, Math.min(90, Number(document.getElementById('hppMarginNum').value) || 35));
 
@@ -3412,6 +3715,7 @@
       const labaBatch = labaPorsi * portions;
 
       appState.hpp.packageName = pkg;
+      appState.hpp.packageCategory = pkgCat;
       appState.hpp.batchPortions = portions;
       appState.hpp.marginPercent = margin;
       appState.hpp.manualSellPrice = sell;
@@ -3444,48 +3748,131 @@
     }
 
     function loadNasiKuningPreset() {
-      appState.hpp = JSON.parse(JSON.stringify(createDefaultAppState().hpp));
+      const { nasiKuningRecipe } = createDefaultHppRecipes();
+      const existingNasiKuning = (appState.products || []).find(p => p.name.toLowerCase() === nasiKuningRecipe.packageName.toLowerCase());
+      appState.hpp = {
+        editingProductId: existingNasiKuning ? existingNasiKuning.id : '',
+        packageName: nasiKuningRecipe.packageName,
+        packageCategory: nasiKuningRecipe.packageCategory,
+        batchPortions: nasiKuningRecipe.batchPortions,
+        marginPercent: nasiKuningRecipe.marginPercent,
+        manualSellPrice: nasiKuningRecipe.manualSellPrice,
+        dishGroups: JSON.parse(JSON.stringify(nasiKuningRecipe.dishGroups)),
+        operational: JSON.parse(JSON.stringify(nasiKuningRecipe.operational))
+      };
       saveAppState();
       syncHppInputs();
       renderHppDishes();
-      calculateHpp(true);
+      calculateHpp(false);
       showToast('Preset Paket Nasi Kuning Komplit dimuat.');
     }
 
-    function copyHppSummaryWa() {
+    function buildCurrentHppSnapshot() {
+      calculateHpp(false);
       const h = appState.hpp;
       const portions = Math.max(1, Number(h.batchPortions) || 1);
-      let bahan = 0;
-      const dishLines = (h.dishGroups || []).map(g => {
-        let s = 0;
-        (g.ingredients || []).forEach(i => { s += computeIngredientCost(i); });
-        bahan += s;
-        return `- ${g.dishName}: ${formatRp(s)} (${formatRp(s / portions)}/porsi)`;
+      let bahanBatch = 0;
+      (h.dishGroups || []).forEach(g => {
+        (g.ingredients || []).forEach(ing => {
+          bahanBatch += computeIngredientCost(ing);
+        });
       });
-      const op = Object.values(h.operational || {}).reduce((a, b) => a + (Number(b) || 0), 0);
-      const total = bahan + op;
-      const hppPorsi = total / portions;
-      const sell = Number(h.manualSellPrice) || 0;
+      const opBatch = Object.values(h.operational || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const totalBatch = bahanBatch + opBatch;
+      const hppPerPortion = Math.round(totalBatch / portions);
+      const sellPrice = Math.max(0, Number(h.manualSellPrice) || 0);
+      const profitPerPortion = sellPrice - hppPerPortion;
 
-      const text = [
-        `*HPP — ${h.packageName}* (${portions} porsi)`,
-        ...dishLines,
-        `Subtotal Bahan Saja: ${formatRp(bahan)} (${formatRp(bahan / portions)}/porsi)`,
-        `Subtotal Operasional: ${formatRp(op)} (${formatRp(op / portions)}/porsi)`,
-        `HPP / Porsi: *${formatRp(hppPorsi)}* | Harga Jual: *${formatRp(sell)}*`
-      ].join('\n');
-      copyTextToClipboard(text, 'Ringkasan HPP disalin.');
+      return {
+        packageName: (h.packageName || '').trim() || 'Paket Menu Katering',
+        packageCategory: h.packageCategory || 'Acara',
+        batchPortions: portions,
+        marginPercent: Number(h.marginPercent) || 35,
+        manualSellPrice: sellPrice,
+        bahanBatch: Math.round(bahanBatch),
+        opBatch: Math.round(opBatch),
+        totalBatch: Math.round(totalBatch),
+        hppPerPortion,
+        profitPerPortion,
+        updatedAt: new Date().toISOString(),
+        dishGroups: JSON.parse(JSON.stringify(h.dishGroups || [])),
+        operational: JSON.parse(JSON.stringify(h.operational || {}))
+      };
     }
 
-    function sendHppToProducts() {
-      const name = appState.hpp.packageName || 'Paket Nasi Kuning Komplit';
-      const price = Math.max(0, Number(appState.hpp.manualSellPrice) || 0);
-      const existing = appState.products.find(p => p.name.toLowerCase() === name.toLowerCase());
-      if (existing) existing.price = price;
-      else appState.products.push({ id: 'p-' + Date.now(), name, category: 'Acara', price });
-      saveAppState();
-      renderMasterDirectoryTab();
-      showToast(`"${name}" (${formatRp(price)}) dikirim ke Katalog Menu.`);
+    function syncArsipMenuWithHpp(name, category) {
+      const arsipCat = category === 'Lauk' ? 'Lauk Utama' : (category === 'Add-On' ? 'Pelengkap' : 'Lauk Utama');
+      const exists = (appState.arsipMenu || []).some(m => m.name.toLowerCase() === name.toLowerCase());
+      if (!exists) {
+        appState.arsipMenu.unshift({
+          id: 'm-' + Date.now(),
+          category: arsipCat,
+          name
+        });
+      }
+    }
+
+    function saveHppToCatalog(mode = 'update') {
+      const snapshot = buildCurrentHppSnapshot();
+      const name = snapshot.packageName;
+      const category = snapshot.packageCategory;
+      const price = snapshot.manualSellPrice;
+
+      let targetProd = null;
+      if (mode === 'update' && appState.hpp.editingProductId) {
+        targetProd = (appState.products || []).find(p => p.id === appState.hpp.editingProductId);
+      }
+      if (!targetProd && mode === 'update') {
+        targetProd = (appState.products || []).find(p => p.name.toLowerCase() === name.toLowerCase());
+      }
+
+      if (targetProd && mode === 'update') {
+        targetProd.name = name;
+        targetProd.category = category;
+        targetProd.price = price;
+        targetProd.hppRecipe = snapshot;
+        appState.hpp.editingProductId = targetProd.id;
+        syncArsipMenuWithHpp(name, category);
+        saveAppState();
+        syncHppInputs();
+        renderMasterDirectoryTab();
+        renderArsipMenu();
+        renderDailyDaysForm(readDailyDaysForm());
+        showToast(`Perubahan HPP "${name}" (${formatRp(price)}) disimpan.`);
+      } else {
+        const newId = 'p-' + Date.now();
+        appState.products.push({
+          id: newId,
+          name,
+          category,
+          price,
+          hppRecipe: snapshot
+        });
+        appState.hpp.editingProductId = newId;
+        syncArsipMenuWithHpp(name, category);
+        saveAppState();
+        syncHppInputs();
+        renderMasterDirectoryTab();
+        renderArsipMenu();
+        renderDailyDaysForm(readDailyDaysForm());
+        showToast(`"${name}" (${formatRp(price)}) disimpan sebagai menu baru lengkap dengan resep HPP.`);
+      }
+    }
+
+    function copyHppSummaryWa() {
+      const snap = buildCurrentHppSnapshot();
+      const dishLines = (snap.dishGroups || []).map(g => {
+        const sum = (g.ingredients || []).reduce((acc, i) => acc + computeIngredientCost(i), 0);
+        return `• ${g.dishName}: ${formatRp(sum)} (${formatRp(sum / snap.batchPortions)}/porsi)`;
+      });
+      const text = [
+        `*HITUNGAN HPP — ${snap.packageName}* (${snap.batchPortions} porsi)`,
+        ...dishLines,
+        `Operasional: ${formatRp(snap.opBatch)} (${formatRp(snap.opBatch / snap.batchPortions)}/porsi)`,
+        `HPP / Porsi: *${formatRp(snap.hppPerPortion)}*`,
+        `Harga Jual / Porsi: *${formatRp(snap.manualSellPrice)}* (Laba: ${formatRp(snap.profitPerPortion)}/porsi)`
+      ].join('\n');
+      copyTextToClipboard(text, 'Ringkasan HPP disalin.');
     }
 
     /* TAB 6: NOTA & TAGIHAN */
@@ -3574,7 +3961,7 @@
     function syncReceiptFormInputs() {
       const r = appState.receipt;
       document.getElementById('recTypeInput').value = r.docType || 'TAGIHAN / INVOICE';
-      document.getElementById('recDateInput').value = r.date || appState.activeDate || '2026-12-11';
+      document.getElementById('recDateInput').value = r.date || appState.activeDate || '2026-12-13';
       document.getElementById('recShippingInput').value = Number(r.shippingFee) || 0;
       document.getElementById('recPaidInput').value = Number(r.paidAmount) || 0;
       document.getElementById('recNameInput').value = r.recipientName || '';
@@ -3623,7 +4010,7 @@
     function resetReceiptForm() {
       appState.receipt = {
         docType: 'TAGIHAN / INVOICE',
-        date: appState.activeDate || '2026-12-11',
+        date: appState.activeDate || '2026-12-13',
         recipientName: '',
         recipientPhone: '',
         recipientOrg: '',
@@ -4254,13 +4641,13 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#102A22';
       ctx.font = 'bold 12px Inter, sans-serif';
-      ctx.fillText('Pembayaran:', leftCardX + 16, footY + 22);
+      ctx.fillText('Pembayaran:', leftCardX + 16, footY + 21);
 
       ctx.fillStyle = '#3A4D46';
       ctx.font = '11.5px Inter, sans-serif';
-      drawLines(ctx, payLines, leftCardX + 16, footY + 41, 16);
+      drawLines(ctx, payLines, leftCardX + 16, footY + 39, 16);
 
-      const rightCardX = leftCardX + footCardW + footGap;
+      const rightCardX = pad + footCardW + footGap;
       ctx.fillStyle = '#F4EFE3';
       drawRoundRectPath(ctx, rightCardX, footY, footCardW, footCardH, 12);
       ctx.fill();
@@ -4271,27 +4658,29 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#102A22';
       ctx.font = 'bold 12px Inter, sans-serif';
-      ctx.fillText('Konfirmasi:', rightCardX + 16, footY + 22);
+      ctx.fillText('Konfirmasi:', rightCardX + 16, footY + 21);
 
       ctx.fillStyle = '#3A4D46';
       ctx.font = '11.5px Inter, sans-serif';
-      let nextConfirmY = drawLines(ctx, confirmMainLines, rightCardX + 16, footY + 41, 16);
+      const afterConfirmY = drawLines(ctx, confirmMainLines, rightCardX + 16, footY + 39, 16);
 
       if (noteLines.length) {
         ctx.fillStyle = '#6B7C75';
         ctx.font = '11px Inter, sans-serif';
-        drawLines(ctx, noteLines, rightCardX + 16, nextConfirmY + 6, 15);
+        drawLines(ctx, noteLines, rightCardX + 16, afterConfirmY + 4, 15);
       }
 
-      return canvas.toDataURL('image/jpeg', 0.95);
+      return canvas;
     }
 
     function openJpgFallbackModal(dataUrl, filename) {
       const img = document.getElementById('jpgFallbackImage');
       const link = document.getElementById('jpgFallbackDownloadLink');
-      img.src = dataUrl;
-      link.href = dataUrl;
-      link.download = filename;
+      if (img) img.src = dataUrl;
+      if (link) {
+        link.href = dataUrl;
+        link.download = filename;
+      }
       document.getElementById('jpgFallbackModal').classList.add('open');
     }
 
@@ -4301,32 +4690,40 @@
 
     function downloadReceiptJpg() {
       renderReceiptView();
-      const logoUrl = appState.profile && appState.profile.logoUrl;
-      const slug = (appState.receipt.recipientName || 'nota').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      const filename = `nota-${slug}-${appState.receipt.date || 'gudeg-gurih'}.jpg`;
+      const safeName = (appState.receipt.recipientName || 'pelanggan')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'pelanggan';
+      const filename = `nota-gudeg-gurih-${safeName}-${appState.receipt.date || '2026-12-13'}.jpg`;
 
-      const deliverJpg = dataUrl => {
+      const finalize = (logoImg) => {
         try {
+          const canvas = drawReceiptToCanvas(logoImg);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.96);
           const a = document.createElement('a');
           a.href = dataUrl;
           a.download = filename;
+          a.style.display = 'none';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          showToast('Gambar JPG nota berhasil diunduh.');
+          showToast(`Mengunduh ${filename}`);
+          setTimeout(() => {
+            openJpgFallbackModal(dataUrl, filename);
+          }, 350);
         } catch (err) {
-          openJpgFallbackModal(dataUrl, filename);
+          showToast('Gagal membuat file JPG. Gunakan Cetak / Simpan PDF.', true);
         }
       };
 
+      const logoUrl = appState.profile && appState.profile.logoUrl;
       if (logoUrl) {
         const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => deliverJpg(drawReceiptToCanvas(img));
-        img.onerror = () => deliverJpg(drawReceiptToCanvas(null));
+        img.onload = () => finalize(img);
+        img.onerror = () => finalize(null);
         img.src = logoUrl;
       } else {
-        deliverJpg(drawReceiptToCanvas(null));
+        finalize(null);
       }
     }
 
@@ -4334,151 +4731,138 @@
       const p = appState.profile || {};
       const r = appState.receipt || {};
       let itemsSub = 0;
-      const lines = (r.items || []).map((it, idx) => {
+      const lines = (r.items || []).map(it => {
         const sub = (Number(it.qty) || 0) * (Number(it.price) || 0);
         itemsSub += sub;
-        return `${idx + 1}. ${it.name} (${it.qty} x ${formatRp(it.price)}) = ${formatRp(sub)}`;
+        return `• ${it.name} (${it.qty} x ${formatRp(it.price)}) = ${formatRp(sub)}`;
       });
       const shippingFee = Math.max(0, Number(r.shippingFee) || 0);
-      if (shippingFee > 0) {
-        lines.push(`${lines.length + 1}. Ongkos Kirim = ${formatRp(shippingFee)}`);
-      }
       const grand = itemsSub + shippingFee;
       const payMeta = getReceiptPaymentMeta(grand, r.paidAmount);
       const paid = payMeta.paid;
       const rem = payMeta.rem;
-      const docTitle = payMeta.badgeText;
-      const org = (r.recipientOrg || '').trim() ? ` (${r.recipientOrg.trim()})` : '';
-      const wa = (r.recipientPhone || '').trim() ? ` | WA: ${r.recipientPhone.trim()}` : '';
-      const ship = `Dikirim ke: ${(r.deliveryDestination || '').trim() || '-'} | Jam Kirim: ${(r.deliveryTime || '').trim() || '-'}`;
-      const amountLine = payMeta.isPaidOff
-        ? `Status: *${payMeta.statusLabel}* | Total: *${formatRp(grand)}* | Dibayar: ${formatRp(paid)}`
-        : `Status: *${payMeta.statusLabel}* | Total: *${formatRp(grand)}* | Sisa: *${formatRp(rem)}*`;
-      const amountFullLine = payMeta.isPaidOff
-        ? `Status: *${payMeta.statusLabel}* | Total: *${formatRp(grand)}* | Dibayar: ${formatRp(paid)}`
-        : `Status: *${payMeta.statusLabel}* | Total: *${formatRp(grand)}* | Dibayar: ${formatRp(paid)} | Sisa: *${formatRp(rem)}*`;
 
-      const msg = mode === 'short'
-        ? [
-            `*${docTitle} — ${p.name || 'Gudeg Gurih'}*`,
-            `Kepada: ${r.recipientName || 'Pelanggan'}${org}${wa}`,
-            ship,
-            amountLine,
-            `Rekening: ${(p.paymentInfo || '-').replace(/\n+/g, ' / ')}`,
-            `Konfirmasi bukti transfer ke WA Admin (${p.phone || '-'}).`
-          ].join('\n')
-        : [
-            `*${docTitle} — ${p.name || 'Gudeg Gurih'}*`,
-            `Tanggal: ${r.date || '-'}`,
-            `Kepada: ${r.recipientName || 'Pelanggan'}${org}${wa}`,
-            ship,
-            ``,
-            ...lines,
-            ``,
-            amountFullLine,
-            `Pembayaran:\n${p.paymentInfo || '-'}`,
-            `Konfirmasi ke WA Admin (${p.phone || '-'}).`
-          ].join('\n');
+      const metaRows = [];
+      if ((r.recipientOrg || '').trim()) metaRows.push(`Instansi: ${r.recipientOrg.trim()}`);
+      if ((r.deliveryDestination || '').trim()) metaRows.push(`Dikirim ke: ${r.deliveryDestination.trim()}`);
+      if ((r.deliveryTime || '').trim()) metaRows.push(`Jam Kirim: ${r.deliveryTime.trim()}`);
+      metaRows.push(`Status: ${payMeta.statusLabel}`);
 
-      copyTextToClipboard(msg, mode === 'short' ? 'Ringkasan tagihan WA disalin.' : 'Pesan WA lengkap disalin.');
+      const totalRows = [];
+      if (shippingFee > 0) {
+        totalRows.push(`Subtotal Item: ${formatRp(itemsSub)}`);
+        totalRows.push(`Ongkos Kirim: ${formatRp(shippingFee)}`);
+      }
+      totalRows.push(`Total Tagihan: *${formatRp(grand)}*`);
+      totalRows.push(`${payMeta.isPaidOff ? 'Sudah Dibayar (Lunas)' : 'Sudah Dibayar / DP'}: ${formatRp(paid)}`);
+      if (!payMeta.isPaidOff) {
+        totalRows.push(`Sisa Tagihan: *${formatRp(rem)}*`);
+      }
+
+      const shortMsg = [
+        `*${payMeta.badgeText} — ${p.name || 'Gudeg Gurih'}*`,
+        `Tanggal: ${r.date || '-'}`,
+        `Pelanggan: *${r.recipientName || '-'}*`,
+        ...metaRows,
+        ``,
+        ...lines,
+        ``,
+        ...totalRows,
+        ``,
+        `Pembayaran:`,
+        p.paymentInfo || '-'
+      ].join('\n');
+
+      if (mode === 'short') {
+        copyTextToClipboard(shortMsg, 'Tagihan WA disalin.');
+      } else {
+        copyTextToClipboard(`${shortMsg}\n\nKonfirmasi transfer ke WA Admin: ${p.phone || '-'}\n_${p.tagline || 'Rasa Rumahan, Sepenuh Perhatian.'}_`, 'WA lengkap disalin.');
+      }
     }
 
     function recordReceiptToLedger() {
       const r = appState.receipt || {};
       let itemsSub = 0;
       (r.items || []).forEach(it => { itemsSub += (Number(it.qty) || 0) * (Number(it.price) || 0); });
-      const grand = itemsSub + Math.max(0, Number(r.shippingFee) || 0);
-      const amt = Number(r.paidAmount) > 0 ? Number(r.paidAmount) : grand;
-      if (amt <= 0) return;
-      appState.ledger.unshift({
+      const shippingFee = Math.max(0, Number(r.shippingFee) || 0);
+      const grand = itemsSub + shippingFee;
+      const payMeta = getReceiptPaymentMeta(grand, r.paidAmount);
+      const amount = payMeta.paid > 0 ? payMeta.paid : grand;
+      if (amount <= 0) return;
+      appState.ledger.push({
         id: 'l-' + Date.now(),
-        date: r.date || appState.activeDate || '2026-12-11',
+        date: r.date || appState.activeDate || '2026-12-13',
         type: 'Pemasukan',
-        category: 'Nota & Tagihan',
-        desc: `${r.docType} — ${r.recipientName || 'Pelanggan'}`,
-        amount: amt
+        category: payMeta.isPaidOff ? 'Pelunasan Nota' : (payMeta.paid > 0 ? 'DP Nota' : 'Tagihan'),
+        desc: `Pembayaran ${r.recipientName || 'Pelanggan'} (${payMeta.statusLabel})`,
+        amount
       });
       saveAppState();
       renderFinanceTab();
-      showToast(`Pemasukan ${formatRp(amt)} dicatat ke Keuangan.`);
+      showToast(`Nominal ${formatRp(amount)} (${payMeta.statusLabel}) dicatat ke Akuntansi & Arus Kas.`);
     }
 
-    /* TAB 7: KEUANGAN */
+    /* TAB 7: AKUNTANSI & ARUS KAS */
     function renderFinanceTab() {
-      const dtEl = document.getElementById('accDateInput');
-      if (dtEl && !dtEl.value) dtEl.value = appState.activeDate || '2026-12-11';
+      const mFilter = document.getElementById('accMonthFilter').value || '';
+      const tFilter = document.getElementById('accTypeFilter').value || '';
 
-      const mFilter = document.getElementById('accMonthFilter').value;
-      const tFilter = document.getElementById('accTypeFilter').value;
-
-      const filtered = (appState.ledger || []).filter(item =>
-        (!mFilter || (item.date && item.date.startsWith(mFilter))) &&
-        (!tFilter || item.type === tFilter)
-      );
-
-      let pemasukan = 0;
-      let pengeluaran = 0;
-      filtered.forEach(item => {
-        const a = Number(item.amount) || 0;
-        if (item.type === 'Pemasukan') pemasukan += a;
-        else pengeluaran += a;
+      const sorted = [...(appState.ledger || [])].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      let bal = 0;
+      const withBal = sorted.map(tx => {
+        const amt = Number(tx.amount) || 0;
+        bal += tx.type === 'Pemasukan' ? amt : -amt;
+        return { ...tx, balance: bal };
       });
 
-      let dpTerbayarAcara = 0;
-      let sisaPiutangAcara = 0;
+      const filtered = withBal.filter(tx => (!mFilter || (tx.date || '').startsWith(mFilter)) && (!tFilter || tx.type === tFilter));
+      let inc = 0;
+      let exp = 0;
+      filtered.forEach(tx => {
+        if (tx.type === 'Pemasukan') inc += Number(tx.amount) || 0;
+        else exp += Number(tx.amount) || 0;
+      });
+      const net = inc - exp;
+
+      let piutang = 0;
       (appState.eventOrders || []).forEach(ev => {
-        let g = 0;
-        (ev.items || []).forEach(i => { g += (Number(i.qty) || 0) * (Number(i.price) || 0); });
-        const paid = ev.status === 'Lunas' ? g : (Number(ev.paidAmount) || 0);
-        dpTerbayarAcara += paid;
         if (ev.status !== 'Lunas') {
-          sisaPiutangAcara += Math.max(0, g - paid);
+          let g = 0;
+          (ev.items || []).forEach(i => { g += (Number(i.qty) || 0) * (Number(i.price) || 0); });
+          piutang += Math.max(0, g - (Number(ev.paidAmount) || 0));
         }
       });
 
-      const bersih = pemasukan - pengeluaran;
       document.getElementById('accSummaryCards').innerHTML = `
         <div class="bg-white rounded-xl p-3.5 border border-[#D8CCB4] border-l-4 border-l-[#145338]">
-          <div class="text-[11px] font-bold uppercase text-[#4B5E57]">Pemasukan Kas</div>
-          <div class="text-xl font-bold text-[#145338] mt-1">${formatRp(pemasukan)}</div>
-          <div class="text-xs text-[#4B5E57]">DP / Lunas acara: ${formatRp(dpTerbayarAcara)}</div>
+          <div class="text-[11px] font-bold uppercase text-[#4B5E57]">Total Pemasukan</div>
+          <div class="text-xl font-bold text-[#145338] mt-1">${formatRp(inc)}</div>
         </div>
         <div class="bg-white rounded-xl p-3.5 border border-[#D8CCB4] border-l-4 border-l-[#99261B]">
-          <div class="text-[11px] font-bold uppercase text-[#4B5E57]">Pengeluaran Kas</div>
-          <div class="text-xl font-bold text-[#99261B] mt-1">${formatRp(pengeluaran)}</div>
-          <div class="text-xs text-[#4B5E57]">Bahan &amp; operasional</div>
+          <div class="text-[11px] font-bold uppercase text-[#4B5E57]">Total Pengeluaran</div>
+          <div class="text-xl font-bold text-[#99261B] mt-1">${formatRp(exp)}</div>
         </div>
         <div class="bg-white rounded-xl p-3.5 border border-[#D8CCB4] border-l-4 border-l-[#123D30]">
-          <div class="text-[11px] font-bold uppercase text-[#4B5E57]">Rekap Bersih</div>
-          <div class="text-xl font-bold mt-1" style="color:${bersih >= 0 ? '#145338' : '#99261B'}">${formatRp(bersih)}</div>
-          <div class="text-xs text-[#4B5E57]">Pemasukan - Pengeluaran</div>
+          <div class="text-[11px] font-bold uppercase text-[#4B5E57]">Laba Bersih</div>
+          <div class="text-xl font-bold mt-1">${formatRp(net)}</div>
         </div>
         <div class="bg-white rounded-xl p-3.5 border border-[#D8CCB4] border-l-4 border-l-[#B69252]">
           <div class="text-[11px] font-bold uppercase text-[#4B5E57]">Sisa Tagihan Acara</div>
-          <div class="text-xl font-bold text-[#8A682E] mt-1">${formatRp(sisaPiutangAcara)}</div>
-          <div class="text-xs text-[#4B5E57]">Belum lunas</div>
+          <div class="text-xl font-bold text-[#8A682E] mt-1">${formatRp(piutang)}</div>
         </div>
       `;
 
-      const ascList = [...filtered].reverse();
-      let running = 0;
-      const balMap = {};
-      ascList.forEach(item => {
-        running += item.type === 'Pemasukan' ? (Number(item.amount) || 0) : -(Number(item.amount) || 0);
-        balMap[item.id] = running;
-      });
-
-      document.getElementById('accLedgerRows').innerHTML = filtered.length ? filtered.map(item => `
+      document.getElementById('accLedgerRows').innerHTML = filtered.length ? filtered.map(tx => `
         <tr>
-          <td>${escapeHtml(item.date)}</td>
-          <td><span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${item.type === 'Pemasukan' ? 'bg-[#E2F1EA] text-[#145338]' : 'bg-[#FBE4E1] text-[#99261B]'}">${escapeHtml(item.type)}</span></td>
-          <td>${escapeHtml(item.category)}</td>
-          <td>${escapeHtml(item.desc)}</td>
-          <td class="text-right font-semibold">${formatRp(item.amount)}</td>
-          <td class="text-right font-semibold text-[#123D30]">${formatRp(balMap[item.id])}</td>
-          <td class="text-center"><button type="button" onclick="deleteLedgerEntry('${item.id}')" class="gg-btn-danger py-1 px-2">Hapus</button></td>
+          <td>${escapeHtml(tx.date)}</td>
+          <td><span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${tx.type === 'Pemasukan' ? 'bg-[#E2F1EA] text-[#145338]' : 'bg-[#FBE4E1] text-[#99261B]'}">${escapeHtml(tx.type)}</span></td>
+          <td>${escapeHtml(tx.category || '-')}</td>
+          <td>${escapeHtml(tx.desc)}</td>
+          <td class="text-right font-semibold ${tx.type === 'Pemasukan' ? 'text-[#145338]' : 'text-[#99261B]'}">${formatRp(tx.amount)}</td>
+          <td class="text-right font-bold">${formatRp(tx.balance)}</td>
+          <td class="text-center"><button type="button" onclick="deleteLedgerEntry('${tx.id}')" class="gg-btn-danger py-1 px-2">&times;</button></td>
         </tr>
-      `).join('') : `<tr><td colspan="7" class="text-center py-4 text-[#4B5E57]">Belum ada transaksi keuangan.</td></tr>`;
+      `).join('') : `<tr><td colspan="7" class="text-center py-4 text-[#4B5E57]">Belum ada transaksi kas.</td></tr>`;
     }
 
     function clearFinanceFilters() {
@@ -4489,7 +4873,7 @@
 
     function submitLedgerEntry(ev) {
       ev.preventDefault();
-      appState.ledger.unshift({
+      appState.ledger.push({
         id: 'l-' + Date.now(),
         date: document.getElementById('accDateInput').value,
         type: document.getElementById('accTypeInput').value,
@@ -4497,12 +4881,11 @@
         desc: document.getElementById('accDescInput').value.trim(),
         amount: Math.max(0, Number(document.getElementById('accAmountInput').value) || 0)
       });
-      saveAppState();
-      document.getElementById('accCatInput').value = '';
       document.getElementById('accDescInput').value = '';
       document.getElementById('accAmountInput').value = '';
+      saveAppState();
       renderFinanceTab();
-      showToast('Transaksi keuangan disimpan.');
+      showToast('Transaksi kas tersimpan.');
     }
 
     function deleteLedgerEntry(id) {
@@ -4512,16 +4895,15 @@
       showToast('Transaksi dihapus.');
     }
 
-    /* TAB 8: BACKUP & EKSPOR + DIRECTORY */
+    /* TAB 8: MASTER DATA & BACKUP JSON */
     function renderMasterDirectoryTab() {
-      refreshCustomerSelects();
       document.getElementById('customersRows').innerHTML = (appState.customers || []).map(c => `
         <tr>
           <td><strong>${escapeHtml(c.name)}</strong>${c.org ? `<br><span class="text-xs text-[#8A682E]">${escapeHtml(c.org)}</span>` : ''}<br><span class="text-xs text-[#4B5E57]">${escapeHtml(c.phone || '-')}</span></td>
-          <td><span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#F5EBD4] text-[#8A682E]">${escapeHtml(c.type || 'Harian')}</span></td>
-          <td class="text-xs">${escapeHtml(c.address || '-')}${c.notes ? `<br><span class="text-[#4B5E57]">${escapeHtml(c.notes)}</span>` : ''}</td>
+          <td>${escapeHtml(c.type || 'Harian')}</td>
+          <td>${escapeHtml(c.address || '-')}</td>
           <td>
-            <div class="flex gap-1">
+            <div class="flex gap-1.5">
               <button type="button" onclick="editCustomerEntry('${c.id}')" class="gg-btn-soft text-xs py-1 px-2">Edit</button>
               <button type="button" onclick="deleteCustomerEntry('${c.id}')" class="gg-btn-danger py-1 px-2">Hapus</button>
             </div>
@@ -4529,26 +4911,36 @@
         </tr>
       `).join('');
 
-      document.getElementById('productsRows').innerHTML = (appState.products || []).map(p => `
-        <tr>
-          <td><strong>${escapeHtml(p.name)}</strong></td>
-          <td><span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-[#E3EFF8] text-[#1B4E7A]">${escapeHtml(p.category || 'Harian')}</span></td>
-          <td class="text-right font-semibold">${formatRp(p.price)}</td>
-          <td>
-            <div class="flex gap-1">
-              <button type="button" onclick="editProductEntry('${p.id}')" class="gg-btn-soft text-xs py-1 px-2">Edit</button>
-              <button type="button" onclick="deleteProductEntry('${p.id}')" class="gg-btn-danger py-1 px-2">Hapus</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
+      document.getElementById('productsRows').innerHTML = (appState.products || []).map(p => {
+        const hasRecipe = Boolean(p && p.hppRecipe);
+        const hppSub = hasRecipe
+          ? `<div class="text-[11px] text-[#145338] font-semibold mt-0.5">Resep HPP: ${formatRp(p.hppRecipe.hppPerPortion)}/porsi (${p.hppRecipe.batchPortions || 1} porsi/batch)</div>`
+          : '';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(p.name)}</strong>${hppSub}</td>
+            <td>${escapeHtml(p.category || 'Harian')}</td>
+            <td class="text-right font-semibold">${formatRp(p.price)}</td>
+            <td>
+              <div class="flex gap-1.5 flex-wrap">
+                ${hasRecipe ? `<button type="button" onclick="loadSavedHppByProductId('${p.id}')" class="gg-btn-gold text-xs py-1 px-2">Edit HPP</button>` : ''}
+                <button type="button" onclick="editProductEntry('${p.id}')" class="gg-btn-soft text-xs py-1 px-2">Edit</button>
+                <button type="button" onclick="deleteProductEntry('${p.id}')" class="gg-btn-danger py-1 px-2">Hapus</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function resetCustomerForm() {
-      ['custFormId', 'custNameField', 'custWaField', 'custOrgField', 'custAddrField', 'custNoteField'].forEach(id => {
-        document.getElementById(id).value = '';
-      });
+      document.getElementById('custFormId').value = '';
+      document.getElementById('custNameField').value = '';
+      document.getElementById('custWaField').value = '';
+      document.getElementById('custOrgField').value = '';
       document.getElementById('custTypeField').value = 'Harian';
+      document.getElementById('custAddrField').value = '';
+      document.getElementById('custNoteField').value = '';
     }
 
     function submitCustomerForm(ev) {
@@ -4563,13 +4955,14 @@
         address: document.getElementById('custAddrField').value.trim(),
         notes: document.getElementById('custNoteField').value.trim()
       };
-      const idx = appState.customers.findIndex(c => c.id === id);
+      const idx = appState.customers.findIndex(x => x.id === id);
       if (idx >= 0) appState.customers[idx] = rec;
       else appState.customers.push(rec);
       saveAppState();
-      resetCustomerForm();
+      refreshCustomerSelects();
       renderMasterDirectoryTab();
-      showToast('Data pelanggan disimpan.');
+      resetCustomerForm();
+      showToast(`Pelanggan "${rec.name}" disimpan.`);
     }
 
     function editCustomerEntry(id) {
@@ -4585,36 +4978,46 @@
     }
 
     function deleteCustomerEntry(id) {
-      appState.customers = appState.customers.filter(c => c.id !== id);
+      appState.customers = appState.customers.filter(x => x.id !== id);
       saveAppState();
+      refreshCustomerSelects();
       renderMasterDirectoryTab();
       showToast('Pelanggan dihapus.');
     }
 
     function resetProductForm() {
-      ['prodFormId', 'prodNameField', 'prodPriceField'].forEach(id => {
-        document.getElementById(id).value = '';
-      });
+      document.getElementById('prodFormId').value = '';
+      document.getElementById('prodNameField').value = '';
       document.getElementById('prodCatField').value = 'Harian';
+      document.getElementById('prodPriceField').value = '';
     }
 
     function submitProductForm(ev) {
       ev.preventDefault();
       const id = document.getElementById('prodFormId').value || ('p-' + Date.now());
+      const existing = appState.products.find(x => x.id === id);
       const rec = {
         id,
         name: document.getElementById('prodNameField').value.trim(),
         category: document.getElementById('prodCatField').value,
         price: Math.max(0, Number(document.getElementById('prodPriceField').value) || 0)
       };
-      const idx = appState.products.findIndex(p => p.id === id);
+      if (existing && existing.hppRecipe) {
+        rec.hppRecipe = {
+          ...existing.hppRecipe,
+          packageName: rec.name,
+          packageCategory: rec.category,
+          manualSellPrice: rec.price
+        };
+      }
+      const idx = appState.products.findIndex(x => x.id === id);
       if (idx >= 0) appState.products[idx] = rec;
       else appState.products.push(rec);
       saveAppState();
-      resetProductForm();
       renderMasterDirectoryTab();
-      renderDailyDaysForm(readDailyDaysForm());
-      showToast('Katalog menu / lauk disimpan.');
+      renderSavedHppSelector();
+      resetProductForm();
+      showToast(`Menu / Lauk "${rec.name}" disimpan.`);
     }
 
     function editProductEntry(id) {
@@ -4627,66 +5030,21 @@
     }
 
     function deleteProductEntry(id) {
-      appState.products = appState.products.filter(p => p.id !== id);
+      appState.products = appState.products.filter(x => x.id !== id);
+      if (appState.hpp && appState.hpp.editingProductId === id) {
+        appState.hpp.editingProductId = '';
+        updateHppEditingBanner();
+      }
       saveAppState();
       renderMasterDirectoryTab();
-      showToast('Menu dihapus.');
-    }
-
-    function downloadCustomersCsv() {
-      const rows = [['Nama', 'Instansi', 'No WA', 'Tipe', 'Alamat', 'Catatan']];
-      (appState.customers || []).forEach(c => rows.push([c.name, c.org || '', c.phone, c.type, c.address, c.notes]));
-      exportCsvFile(rows, 'pelanggan-gudeg-gurih.csv');
-    }
-
-    function downloadDailyCsv() {
-      const rows = [['Pelanggan', 'Instansi', 'No WA', 'Mulai', 'Selesai', 'Status', 'Bayar', 'Nominal Bayar', 'Alamat', 'Catatan', 'Ringkasan Jadwal']];
-      (appState.dailyOrders || []).forEach(o => {
-        const sum = ALL_DAYS.filter(d => o.days && o.days[d] && o.days[d].active)
-          .map(d => `${d}: ${(o.days[d].items || []).map(i => `${i.qty}x ${i.name} (@${i.price})`).join('; ')}`).join(' | ');
-        rows.push([o.customerName, o.org || '', o.phone, o.startDate, o.endDate, o.status, o.paymentStatus || '', o.paidAmount || 0, o.address, o.notes, sum]);
-      });
-      exportCsvFile(rows, 'pesanan-harian-gudeg-gurih.csv');
-    }
-
-    function downloadEventsCsv() {
-      const rows = [['Tanggal', 'Jam', 'Pemesan', 'No WA', 'Lokasi', 'Status', 'Dibayar', 'Items', 'Total']];
-      (appState.eventOrders || []).forEach(e => {
-        let g = 0;
-        const desc = (e.items || []).map(i => { g += (Number(i.qty) || 0) * (Number(i.price) || 0); return `${i.qty}x ${i.name} (@${i.price})`; }).join('; ');
-        rows.push([e.date, e.deliveryTime, e.customerName, e.phone, e.titleOrAddress, e.status, e.paidAmount || 0, desc, g]);
-      });
-      exportCsvFile(rows, 'pesanan-acara-gudeg-gurih.csv');
-    }
-
-    function downloadHppCsv() {
-      const h = appState.hpp;
-      const portions = Math.max(1, Number(h.batchPortions) || 1);
-      const rows = [['Lauk / Komponen', 'Bahan', 'Harga Beli', 'Isi Kemasan', 'Satuan', 'Takaran Batch', 'Biaya Batch', 'Biaya / Porsi']];
-      (h.dishGroups || []).forEach(g => {
-        (g.ingredients || []).forEach(ing => {
-          const c = computeIngredientCost(ing);
-          rows.push([g.dishName, ing.name, ing.packPrice, ing.packSize, ing.unit, ing.usage, Math.round(c), Math.round(c / portions)]);
-        });
-      });
-      exportCsvFile(rows, 'hpp-gudeg-gurih.csv');
-    }
-
-    function downloadLedgerCsv() {
-      const rows = [['Tanggal', 'Jenis', 'Kategori', 'Keterangan', 'Nominal']];
-      (appState.ledger || []).forEach(l => rows.push([l.date, l.type, l.category, l.desc, l.amount]));
-      exportCsvFile(rows, 'keuangan-gudeg-gurih.csv');
-    }
-
-    function copyLedgerTsv() {
-      const lines = ['Tanggal\tJenis\tKategori\tKeterangan\tNominal'];
-      (appState.ledger || []).forEach(l => lines.push([l.date, l.type, l.category, l.desc, l.amount].join('\t')));
-      copyTextToClipboard(lines.join('\n'), 'Data keuangan disalin.');
+      renderSavedHppSelector();
+      renderArsipMenu();
+      showToast('Menu / Lauk dihapus.');
     }
 
     function refreshJsonPreviewBox() {
-      const el = document.getElementById('jsonSnapshotBox');
-      if (el) el.value = JSON.stringify(appState, null, 2);
+      const box = document.getElementById('jsonSnapshotBox');
+      if (box) box.value = JSON.stringify(appState, null, 2);
     }
 
     function exportBackupJson() {
@@ -4694,10 +5052,10 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `backup-gudeg-gurih-${appState.activeDate || '2026-12-11'}.json`;
+      a.download = `backup-gudeg-gurih-${appState.activeDate || '2026-12-13'}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Backup JSON diunduh.');
+      showToast('Backup JSON berhasil diunduh.');
     }
 
     function importBackupJson(ev) {
@@ -4707,11 +5065,11 @@
       reader.onload = e => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!parsed || typeof parsed !== 'object') throw new Error('Format tidak valid');
-          appState = { ...createDefaultAppState(), ...parsed };
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
+          appState = migrateImportedState(parsed);
           saveAppState();
           initAllViews();
-          showToast('Backup JSON berhasil diimpor.');
+          showToast('Backup JSON berhasil dipulihkan dan dimigrasi dengan aman.');
         } catch (err) {
           showToast('File JSON tidak valid.', true);
         }
@@ -4723,33 +5081,68 @@
       appState = createDefaultAppState();
       saveAppState();
       initAllViews();
-      showToast('Data contoh Kediri Gudeg Gurih berhasil dimuat ulang.');
+      showToast('Data contoh Kediri berhasil dipulihkan.');
+    }
+
+    function downloadCustomersCsv() {
+      const rows = [['Nama', 'Instansi', 'WA', 'Tipe', 'Alamat', 'Catatan']];
+      (appState.customers || []).forEach(c => rows.push([c.name, c.org || '', c.phone, c.type, c.address, c.notes]));
+      exportCsvFile(rows, 'pelanggan-gudeg-gurih.csv');
+    }
+
+    function downloadDailyCsv() {
+      const rows = [['Pelanggan', 'Instansi', 'WA', 'Mulai', 'Selesai', 'Status', 'Status Bayar', 'Dibayar', 'Alamat', 'Catatan']];
+      (appState.dailyOrders || []).forEach(o => rows.push([o.customerName, o.org || '', o.phone, o.startDate, o.endDate, o.status, o.paymentStatus || 'Belum Bayar', o.paidAmount || 0, o.address, o.notes]));
+      exportCsvFile(rows, 'pesanan-harian-gudeg-gurih.csv');
+    }
+
+    function downloadEventsCsv() {
+      const rows = [['Tanggal', 'Jam', 'Pemesan', 'WA', 'Lokasi', 'Status', 'Dibayar', 'Item']];
+      (appState.eventOrders || []).forEach(e => {
+        const desc = (e.items || []).map(i => `${i.qty}x ${i.name}`).join('; ');
+        rows.push([e.date, e.deliveryTime, e.customerName, e.phone, e.titleOrAddress, e.status, e.paidAmount, desc]);
+      });
+      exportCsvFile(rows, 'pesanan-acara-gudeg-gurih.csv');
+    }
+
+    function downloadHppCsv() {
+      const rows = [['Lauk', 'Bahan', 'Harga Beli', 'Isi', 'Satuan', 'Takaran', 'Biaya Bahan']];
+      (appState.hpp.dishGroups || []).forEach(g => {
+        (g.ingredients || []).forEach(i => rows.push([g.dishName, i.name, i.packPrice, i.packSize, i.unit, i.usage, Math.round(computeIngredientCost(i))]));
+      });
+      exportCsvFile(rows, 'hpp-gudeg-gurih.csv');
+    }
+
+    function downloadLedgerCsv() {
+      const rows = [['Tanggal', 'Jenis', 'Kategori', 'Keterangan', 'Nominal']];
+      (appState.ledger || []).forEach(l => rows.push([l.date, l.type, l.category, l.desc, l.amount]));
+      exportCsvFile(rows, 'keuangan-gudeg-gurih.csv');
+    }
+
+    function copyLedgerTsv() {
+      const rows = ['Tanggal\tJenis\tKategori\tKeterangan\tNominal'];
+      (appState.ledger || []).forEach(l => rows.push([l.date, l.type, l.category, l.desc, l.amount].join('\t')));
+      copyTextToClipboard(rows.join('\n'), 'Tabel keuangan disalin.');
     }
 
     function initAllViews() {
       renderHeaderInfo();
-      document.getElementById('todayDateInput').value = appState.activeDate || '2026-12-11';
-      renderTodayTab();
-
-      document.getElementById('dailyStartDate').value = appState.activeDate || '2026-12-11';
-      renderDailyDaysForm(buildDefaultDailyDays('weekdays'));
-      renderDailyOrdersSummary();
-      renderDailyOrdersTable();
-
+      document.getElementById('todayDateInput').value = appState.activeDate || '2026-12-13';
+      document.getElementById('accDateInput').value = appState.activeDate || '2026-12-13';
+      refreshCustomerSelects();
+      refreshOrderSelects();
+      resetDailyOrderForm();
       resetEventOrderForm();
-      renderEventOrdersTable();
-
-      renderMatrixTab();
-
       syncHppInputs();
       renderHppDishes();
       calculateHpp(false);
-
-      refreshCustomerSelects();
-      refreshOrderSelects();
       syncReceiptFormInputs();
+      renderTodayTab();
+      renderDailyOrdersSummary();
+      renderDailyOrdersTable();
+      renderEventOrdersTable();
+      renderMatrixTab();
       renderReceiptView();
-
       renderFinanceTab();
       renderMasterDirectoryTab();
       refreshJsonPreviewBox();
